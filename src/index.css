@@ -1,19 +1,45 @@
 @import "tailwindcss";
 
+/* Configuración de Tema Tailwind v4 
+  Aquí definimos tus colores corporativos (Naranja y Ámbar)
+*/
 @theme {
   --color-primary: #ff8901;
   --color-secondary: #fb923c;
+
+  /* Configuraciones base del contenedor */
   --container-center: true;
   --container-padding: 2rem;
 }
 
-/* Configuraciones de resolución */
+/* Ajustes de Responsividad para el Contenedor
+  Esto hace que los márgenes laterales cambien según el tamaño de la pantalla
+*/
 @media (width >= 640px) {
+  /* Pantallas pequeñas (sm) */
   --container-padding: 2rem;
 }
+
 @media (width >= 1024px) {
+  /* Pantallas grandes (lg) */
   --container-padding: 4rem;
 }
+
 @media (width >= 1280px) {
+  /* Pantallas extra grandes (xl) */
   --container-padding: 5rem;
+}
+
+/* Utilidad personalizada para el contenedor 
+  Asegura que el diseño no se pegue a los bordes
+*/
+@utility container {
+  margin-inline: auto;
+  padding-inline: var(--container-padding);
+}
+
+/* Estilo opcional para que los botones tengan transiciones suaves por defecto */
+button {
+  cursor: pointer;
+  transition: all 0.3s ease;
 }

@@ -1,66 +1,87 @@
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
 import { navbarLinks } from "../data/data";
-import { CiSearch } from "react-icons/ci";
 import { MdMenu } from "react-icons/md";
 import { PiShoppingCartLight } from "react-icons/pi";
-import { GiSlicedBread } from "react-icons/gi";
-// Importamos el nuevo componente
 import MenuResponsivo from "./MenuResponsivo";
 
 const Navbar = () => {
-  // Estado para abrir/cerrar el menú en móvil
   const [abierto, setAbierto] = useState(false);
 
   return (
     <>
-      <nav>
-        <div className="container flex justify-between font-bold items-center py-8">
-          {/* SECCIÓN DE LOGO */}
-          <div className="text-2xl flex items-center gap-2 uppercase">
-            <GiSlicedBread />
-            <p>El sitio de BARG</p>
-            <p className="text-secondary">Cursos</p>
-          </div>
+      <nav className="bg-white shadow-sm sticky top-0 z-50">
+        <div className="container flex justify-between items-center py-4 md:py-6">
+          {/* 1. IZQUIERDA: TÍTULO PRINCIPAL */}
+          <Link to="/" className="flex flex-col group">
+            <h1 className="text-xl md:text-3xl font-black tracking-tighter text-gray-900 uppercase leading-none">
+              La Casa del{" "}
+              <span className="text-primary">Baguette de Leños</span>
+            </h1>
+            <p className="text-[9px] md:text-xs font-bold text-secondary uppercase tracking-[0.2em] mt-1">
+              "El sabor que nace del fuego y la tradición"
+            </p>
+          </Link>
 
-          {/* SECCIÓN DE MENÚ (PC) */}
-          <div className="hidden md:block">
-            <ul className="flex items-center gap-7 text-gray-600">
-              {navbarLinks.map((item) => (
-                <li key={item.id}>
-                  <a
-                    href={item.url}
-                    className="inline-block py-1 px-3 hover:text-primary transition-all duration-300"
-                  >
-                    {item.title}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {/* 2. DERECHA: CARRITO, NAV E INGRESAR */}
+          <div className="flex items-center gap-4 md:gap-8">
+            {/* Contenedor PC: Carrito + Enlaces */}
+            <div className="hidden lg:flex items-center gap-6">
+              {/* CARRITO: A la izquierda de la palabra Inicio */}
+              <Link
+                to="/carrito"
+                className="text-2xl hover:text-primary p-2 transition-colors"
+              >
+                <PiShoppingCartLight />
+              </Link>
 
-          {/* SECCIÓN DE ICONOS Y BOTONES */}
-          <div className="flex items-center gap-4">
-            <button className="text-2xl hover:bg-primary hover:text-white rounded-full p-2 duration-300">
-              <CiSearch />
-            </button>
+              {/* ENLACES DE NAVEGACIÓN */}
+              <ul className="flex items-center gap-6 text-[11px] font-black uppercase tracking-widest text-gray-600">
+                {navbarLinks.slice(0, 3).map(
+                  (
+                    item // Tomamos solo Inicio, Acerca de y Cursos
+                  ) => (
+                    <li key={item.id}>
+                      <Link
+                        to={item.url}
+                        className="hover:text-primary transition-all duration-300"
+                      >
+                        {item.title}
+                      </Link>
+                    </li>
+                  )
+                )}
+              </ul>
+            </div>
 
-            <button className="text-2xl hover:bg-primary hover:text-white rounded-full p-2 duration-300">
+            {/* Carrito para Móvil (Solo visible en pantallas pequeñas) */}
+            <Link
+              to="/carrito"
+              className="lg:hidden text-2xl hover:text-primary p-2"
+            >
               <PiShoppingCartLight />
-            </button>
+            </Link>
 
-            <button className="hover:bg-primary font-semibold rounded-md text-white bg-secondary px-4 py-2 duration-300 border-primary hidden md:block">
+            {/* 3. EXTREMA DERECHA: BOTÓN INGRESAR */}
+            <Link
+              to="/registro"
+              className="hidden md:block bg-secondary hover:bg-primary text-white font-black py-2.5 px-6 rounded-lg transition-all duration-300 uppercase text-[10px] tracking-widest shadow-sm"
+            >
               Ingresar
-            </button>
+            </Link>
 
-            {/* ICONO MENÚ MÓVIL (Click para abrir) */}
-            <div className="md:hidden" onClick={() => setAbierto(!abierto)}>
-              <MdMenu className="text-4xl cursor-pointer" />
+            {/* Icono Menú Móvil */}
+            <div
+              className="md:hidden text-3xl p-2 cursor-pointer text-gray-800"
+              onClick={() => setAbierto(!abierto)}
+            >
+              <MdMenu />
             </div>
           </div>
         </div>
       </nav>
 
-      {/* COMPONENTE DE MENÚ RESPONSIVO (Invocación) */}
+      {/* Menú que sale en celulares */}
       <MenuResponsivo open={abierto} setAbierto={setAbierto} />
     </>
   );
