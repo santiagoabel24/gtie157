@@ -11,7 +11,8 @@ import Home from "./componentes/Secciones/Home";
 import About from "./componentes/Secciones/About";
 import Cursos from "./componentes/Secciones/Cursos";
 import Carrito from "./componentes/Secciones/Carrito";
-import Auth from "./componentes/Auth"; // <--- 1. IMPORTAMOS EL NUEVO COMPONENTE
+import Auth from "./componentes/Auth";
+import Perfil from "./componentes/Perfil"; // <--- 1. IMPORTAMOS EL PERFIL
 
 // Este componente decide si mostrar el Banner o no
 const LayoutDescision = () => {
@@ -28,8 +29,9 @@ const LayoutDescision = () => {
           <Route path="/about" element={<About />} />
           <Route path="/cursos" element={<Cursos />} />
           <Route path="/carrito" element={<Carrito />} />
-          {/* 2. AGREGAMOS LA RUTA PARA EL FORMULARIO */}
           <Route path="/registro" element={<Auth />} />
+          {/* 2. AGREGAMOS LA RUTA PARA EL PERFIL */}
+          <Route path="/perfil" element={<Perfil />} />
         </Routes>
       </div>
     </>
